@@ -1,5 +1,3 @@
-import os
-
 #рассчитываем итоговую цену в целых рублях
 def final_price(amount: int) -> int:
     if amount <= 0:
