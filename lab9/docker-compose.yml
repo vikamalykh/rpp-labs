@@ -1,0 +1,28 @@
+services:
+  #публикуем API кофейни
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+
+  #подключаем конфигурацию сбора метрик и правила оповещений
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    depends_on:
+      - app
+
+  #загружаем источник данных и дашборд из файлов
+  grafana:
+    image: grafana/grafana:12.1.0
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboard.json:/etc/grafana/dashboards/dashboard.json:ro
+    depends_on:
+      - prometheus

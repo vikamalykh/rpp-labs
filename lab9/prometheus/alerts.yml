@@ -1,0 +1,11 @@
+#сигнализируем о недоступности приложения через 30 секунд
+groups:
+  - name: coffee
+    rules:
+      - alert: ServiceDown
+        expr: up{job="app"} == 0
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Сервис кофейни недоступен"

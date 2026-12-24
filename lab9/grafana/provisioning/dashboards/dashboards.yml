@@ -1,0 +1,9 @@
+#загружаем дашборд кофейни при запуске Grafana
+apiVersion: 1
+
+providers:
+  - name: "Кофейня"
+    type: file
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/dashboards
